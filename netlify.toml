@@ -8,3 +8,11 @@
 [build.environment]
   RUBY_VERSION = "3.3.12"
   JEKYLL_ENV = "production"
+
+# Short, stable address for the review checklist. 302, so the target file may
+# change later without browsers caching the old one. Keep in sync with
+# `download.url` in _pages/home.md.
+[[redirects]]
+  from = "/review-checklist"
+  to = "/assets/downloads/software-review-checklist-de.pdf"
+  status = 302
