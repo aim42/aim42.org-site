@@ -3,7 +3,7 @@ title: Architecture Improvement Method
 layout: home
 permalink: /
 # Plain text, one line each. tools/validate.rb checks every slug below.
-headline: Improve software systems, systematically.
+headline: Improve software systems, methodically.
 lede: "aim42 is a free, open method for architects and developers: analyze what hurts, evaluate what it costs, improve what's worth it, step by step."
 # The short line under each phase name in the cycle graphic.
 cycle:
