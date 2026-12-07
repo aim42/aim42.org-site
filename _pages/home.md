@@ -24,6 +24,15 @@ get_started:
     patterns: [estimate-issue-cost]
   - text: Improve the most valuable ones first, in small steps.
     patterns: [improvement-backlog]
+# Download link under "Get started". The file name has no version, so the URL
+# stays stable; netlify.toml redirects /review-checklist here.
+download:
+  text: Download the software review checklist
+  url: /assets/downloads/software-review-checklist-de.pdf
+  note: PDF, in German
+  # Temporary (IT-Tage, December 2026): also show it as a hero button.
+  # Delete this line to remove the button; the link under "Get started" stays.
+  hero: Review checklist (PDF)
 ---
 
 aim42 is free to use and open source, with no vendor or tool lock-in. It is

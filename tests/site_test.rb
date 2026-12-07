@@ -90,8 +90,13 @@ class SiteTest < Minitest::Test
   def test_home_buttons_lead_to_phases_and_patterns
     doc = page("/")
     buttons = doc.css(".home-hero__actions a")
-    assert_equal ["#how-it-works", "/patterns/"], buttons.map { |a| a["href"] }
-    assert_equal ["How it works", "Browse #{PATTERNS.size} patterns"], buttons.map { |a| a.text.strip }
+    # The temporary checklist button (download.hero in home.md) may follow.
+    assert_equal ["#how-it-works", "/patterns/"], buttons.first(2).map { |a| a["href"] }
+    assert_equal ["How it works", "Browse #{PATTERNS.size} patterns"], buttons.first(2).map { |a| a.text.strip }
+    if (label = HOME["download"]["hero"])
+      assert_equal [HOME["download"]["url"], label], [buttons[2]["href"], buttons[2].text.strip]
+    end
+    assert_equal HOME["download"]["hero"] ? 3 : 2, buttons.size
     assert doc.at_css("h2#how-it-works"), "How it works heading missing"
   end
 
@@ -133,6 +138,14 @@ class SiteTest < Minitest::Test
     end
     assert doc.at_css(".home-start a[href='/getstarted']"), "link to the getting-started guide missing"
     assert doc.at_css(".home-open a[href='/reference/how-to-add-a-pattern/']"), "Add a pattern link missing"
+  end
+
+  def test_home_offers_the_review_checklist_at_a_stable_url
+    url = HOME["download"]["url"]
+    assert page("/").at_css(".home-start a[href='#{url}']"), "review checklist link missing on the home page"
+    assert site_file(url), "#{url} is not published"
+    toml = File.read(File.join(ROOT, "netlify.toml"))
+    assert_match(/from = "\/review-checklist"\s+to = "#{Regexp.escape(url)}"/, toml, "/review-checklist does not redirect to #{url}")
   end
 
   def test_existing_pages_still_build

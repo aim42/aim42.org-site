@@ -15,6 +15,9 @@ layout: aim42-base
       <p class="home-hero__actions">
         <a class="home-button" href="#how-it-works">How it works</a>
         <a class="home-button home-button--ghost" href="{{ '/patterns/' | relative_url }}">Browse {{ total }} patterns</a>
+        {% if page.download.hero %}
+        <a class="home-button home-button--ghost" href="{{ page.download.url | relative_url }}">{{ page.download.hero | escape }}</a>
+        {% endif %}
       </p>
     </div>
     {% include aim42/cycle.html %}
@@ -42,6 +45,9 @@ layout: aim42-base
       {% endfor %}
     </ol>
     <p class="home-start__guide"><a href="{{ '/getstarted' | relative_url }}">Read the full getting-started guide</a></p>
+    {% if page.download %}
+    <p class="home-start__guide"><a href="{{ page.download.url | relative_url }}">{{ page.download.text | escape }}</a> ({{ page.download.note | escape }})</p>
+    {% endif %}
   </section>
 
   <section class="home-section home-open">
